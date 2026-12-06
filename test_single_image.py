@@ -195,7 +195,8 @@ def evaluate_single_image(model_path, image_path, output_dir="samples"):
     print("=" * 60)
     for key, prob in results.items():
         antonym_pair = key.split('-')
-        print(f"{key:20s}: {prob:.4f} (closer to '{antonym_pair[0]}')")
+        closer_to = antonym_pair[0] if prob > 0.5 else antonym_pair[1] if prob < 0.5 else "neither"
+        print(f"{key:20s}: {prob:.4f} (closer to '{closer_to}')")
     print("=" * 60)
     
     # Create output filename using image name
